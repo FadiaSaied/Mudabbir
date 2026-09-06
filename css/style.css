@@ -1085,6 +1085,7 @@ table {
 .dashboard #payment {
   grid-area: payment;
 }
+
 #payment .content {
   justify-content: center;
   margin-top: 20px;
@@ -1092,35 +1093,113 @@ table {
 #payment .cards {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 15px;
   width: 100%;
+  perspective: 1000px;
 }
+
 #payment .card {
   margin-top: 20px;
   width: 100%;
   max-width: 350px;
   height: 200px;
   border-radius: 15px;
+  transform-style: preserve-3d;
+  position: relative;
+  transition: 0.8s;
 }
 
-#payment .front {
+#payment .card:hover {
+  transform: rotateY(180deg);
+}
+#payment .front,
+#payment .back {
   width: 100%;
   height: 100%;
   border-radius: 15px;
-
   color: var(--mainColor);
   padding: 20px;
+  position: absolute;
+  backface-visibility: hidden;
 }
-#payment .visa {
+
+#payment .back {
+  background-color: #0c1421;
+  margin-top: 10px;
+  transform: rotateY(180deg);
+}
+
+#payment .back .bg {
+  background: linear-gradient(to right, #090909, #262626);
+  width: 100%;
+  height: 50px;
+  border-radius: 5px;
+}
+
+#payment .back .signture {
+  color: #ffffff7a;
+  font-size: 10px;
+  font-weight: 600;
+  margin-block: 10px;
+}
+
+#payment .back .progress {
+  background-color: var(--mainColor);
+  width: 100%;
+  height: 30px;
+  border-radius: 5px;
+  align-items: center;
+  flex-direction: row-reverse;
+  padding: 10px 15px;
+}
+
+#payment .back .progressNumber {
+  font-size: 14px;
+  font-weight: 700;
+  color: #000000d9;
+  display: block;
+}
+#payment .back .bg-grey {
+  background: linear-gradient(to right, #e3e5e8, #d9dce0);
+  width: 90%;
+  height: 12px;
+  display: block;
+}
+
+#payment .back .cvv {
+  flex-direction: column;
+
+  margin-right: auto;
+}
+
+#payment .back .cv,
+#payment .back .id {
+  font-size: 12px;
+  font-weight: 600;
+  color: #d1d5dc;
+}
+
+#payment .back .num {
+  background-color: var(--mainColor);
+  width: 60px;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#payment .visa .front {
   background-color: #372aac;
 }
 
-#payment .mastercard {
+#payment .mastercard .front {
   background-color: #c70036;
 }
 
-#payment .paypal {
+#payment .paypal .front {
   background-color: #193cb8;
 }
 
